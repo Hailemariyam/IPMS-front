@@ -15,6 +15,6 @@ export default defineConfig(({ command }) => ({
     react(),
     tailwindcss(),
     tsconfigPaths(),
-    command === "build" ? cloudflare() : undefined,
+    command === "build" && !process.env.VERCEL ? cloudflare() : undefined,
   ].filter(Boolean),
 }));
